@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import { computed, useId } from 'vue'
+
+// Native attributes (name, autocomplete, required, placeholder...) go to the <input>, not the wrapper.
+defineOptions({ inheritAttrs: false })
+
+const {
+  label,
+  hint,
+  error,
+  type = 'text',
+} = defineProps<{
+  label: string
+  hint?: string
+  error?: string
+  type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
+}>()
+
+const model = defineModel<string>({ default: '' })
+
+const id = useId()
+const hintId = `${id}-hint`
+const errorId = `${id}-error`
+const describedBy = computed(
+  () => [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined,
+)
+</script>
+
+<template>
+  <div class="flex flex-col gap-1">
+    <label :for="id" class="font-medium">{{ label }}</label>
+    <p v-if="hint" :id="hintId" class="text-sm text-muted">{{ hint }}</p>
+    <input
+      v-bind="$attrs"
+      :id="id"
+      v-model="model"
+      :type="type"
+      :aria-invalid="error ? 'true' : undefined"
+      :aria-describedby="describedBy"
+      class="min-h-11 rounded-control border-2 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      :class="error ? 'border-danger' : 'border-field-border'"
+    />
+    <p v-if="error" :id="errorId" class="text-sm text-danger">{{ error }}</p>
+  </div>
+</template>

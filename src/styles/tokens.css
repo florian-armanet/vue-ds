@@ -1,0 +1,24 @@
+/*
+ * Design tokens (Tailwind v4 @theme). Each token becomes a utility (bg-brand, text-muted, ...).
+ * PLACEHOLDER VALUES: replace with the brand's real tokens (Figma variables / token JSON).
+ * Never hard-code a color in a component: add a token here and document its contrast pair.
+ *
+ * Measured contrast ratios (WCAG 2.2 AA: 4.5:1 text, 3:1 UI components and focus indicators):
+ *   ink on surface          17.74:1
+ *   white on brand           6.70:1   white on brand-hover  8.72:1
+ *   muted on surface         7.56:1
+ *   danger on surface        6.47:1
+ *   focus on surface         5.70:1   (non-text)
+ *   field-border on surface  4.83:1   (non-text)
+ */
+@theme {
+  --color-ink: #111827;
+  --color-surface: #ffffff;
+  --color-muted: #4b5563;
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-danger: #b91c1c;
+  --color-focus: #7c3aed;
+  --color-field-border: #6b7280;
+  --radius-control: 0.5rem;
+}
