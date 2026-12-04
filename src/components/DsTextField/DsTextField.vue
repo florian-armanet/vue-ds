@@ -24,6 +24,11 @@ const errorId = `${id}-error`
 const describedBy = computed(
   () => [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined,
 )
+
+const inputBase =
+  'min-h-11 rounded-control border-2 px-3 py-2 ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+const inputState = computed(() => (error ? 'border-danger' : 'border-field-border'))
 </script>
 
 <template>
@@ -37,8 +42,7 @@ const describedBy = computed(
       :type="type"
       :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="describedBy"
-      class="min-h-11 rounded-control border-2 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-      :class="error ? 'border-danger' : 'border-field-border'"
+      :class="[inputBase, inputState]"
     />
     <p v-if="error" :id="errorId" class="text-sm text-danger">{{ error }}</p>
   </div>
