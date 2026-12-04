@@ -10,12 +10,15 @@ const {
   error,
   required = false,
   type = 'text',
+  ariaDescribedby,
 } = defineProps<{
   label: string
   hint?: string
   error?: string
   required?: boolean
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
+  /** Extra description ids from the consumer, merged after the hint and error ids. */
+  ariaDescribedby?: string
 }>()
 
 const model = defineModel<string>({ default: '' })
@@ -23,8 +26,11 @@ const model = defineModel<string>({ default: '' })
 const id = useId()
 const hintId = `${id}-hint`
 const errorId = `${id}-error`
+// Declared as a prop (not left in $attrs) so a consumer's `aria-describedby` is merged, not overwritten.
 const describedBy = computed(
-  () => [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined,
+  () =>
+    [hint && hintId, error && errorId, ariaDescribedby?.trim()].filter(Boolean).join(' ') ||
+    undefined,
 )
 
 const inputBase =

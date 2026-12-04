@@ -43,6 +43,31 @@ describe('DsTextField', () => {
     expect(emitted()['update:modelValue']).toEqual([['a'], ['ab']])
   })
 
+  it('keeps a consumer aria-describedby, after the hint and error', async () => {
+    const { container } = render({
+      components: { DsTextField },
+      template: `
+        <p id="rules">At least 8 characters</p>
+        <DsTextField label="Password" hint="Use a passphrase" error="Too short" aria-describedby="rules" />
+      `,
+    })
+    const input = screen.getByRole('textbox', { name: 'Password' })
+
+    expect(input).toHaveAccessibleDescription('Use a passphrase Too short At least 8 characters')
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('uses a consumer aria-describedby alone when there is no hint or error', () => {
+    render(DsTextField, {
+      props: { label: 'Email' },
+      attrs: { 'aria-describedby': 'external' },
+    })
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-describedby',
+      'external',
+    )
+  })
+
   it('is not required by default', () => {
     render(DsTextField, { props: { label: 'Email' } })
     expect(screen.getByRole('textbox', { name: 'Email' })).not.toBeRequired()
