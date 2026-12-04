@@ -11,7 +11,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,vue}'],
-      exclude: ['src/main.ts', 'src/test/**', '**/*.test.ts', '**/index.ts', '**/*.d.ts'],
+      exclude: [
+        'src/main.ts',
+        'src/test/**',
+        '**/*.test.ts',
+        '**/*.stories.ts',
+        '**/index.ts',
+        '**/*.d.ts',
+      ],
     },
   },
 })

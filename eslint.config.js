@@ -1,15 +1,18 @@
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import eslintConfigPrettier from 'eslint-config-prettier/flat'
 import { globalIgnores } from 'eslint/config'
+import storybook from 'eslint-plugin-storybook'
 import pluginVue from 'eslint-plugin-vue'
 import vuejsAccessibility from 'eslint-plugin-vuejs-accessibility'
 
 export default defineConfigWithVueTs(
   { name: 'app/files-to-lint', files: ['**/*.{ts,mts,vue}'] },
-  globalIgnores(['dist', 'coverage']),
+  // ESLint ignores dot-folders by default: un-ignore .storybook so its config is linted.
+  globalIgnores(['dist', 'coverage', 'storybook-static', '!.storybook']),
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,
   vuejsAccessibility.configs['flat/recommended'],
+  ...storybook.configs['flat/recommended'],
   // Formatting is Prettier's job: turns off every stylistic rule (incl. vue/*) that would conflict.
   eslintConfigPrettier,
   {
