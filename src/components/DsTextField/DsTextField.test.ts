@@ -68,6 +68,31 @@ describe('DsTextField', () => {
     )
   })
 
+  it('announces an error that appears later through a pre-existing live region', async () => {
+    const { container, rerender } = render(DsTextField, { props: { label: 'Email' } })
+    const region = container.querySelector('[aria-live="polite"]')
+
+    expect(region).toBeInTheDocument()
+    expect(region).toBeEmptyDOMElement()
+    expect(await axe(container)).toHaveNoViolations()
+
+    await rerender({ label: 'Email', error: 'Enter a valid email' })
+
+    // Same node as before: the region was not re-created along with its content.
+    expect(container.querySelector('[aria-live="polite"]')).toBe(region)
+    expect(region).toHaveTextContent('Enter a valid email')
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription(
+      'Enter a valid email',
+    )
+    expect(await axe(container)).toHaveNoViolations()
+
+    await rerender({ label: 'Email', error: undefined })
+
+    expect(container.querySelector('[aria-live="polite"]')).toBe(region)
+    expect(region).toBeEmptyDOMElement()
+    expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute('aria-describedby')
+  })
+
   it('is not required by default', () => {
     render(DsTextField, { props: { label: 'Email' } })
     expect(screen.getByRole('textbox', { name: 'Email' })).not.toBeRequired()
