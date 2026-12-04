@@ -43,8 +43,47 @@ describe('DsTextField', () => {
     expect(emitted()['update:modelValue']).toEqual([['a'], ['ab']])
   })
 
+  it('is not required by default', () => {
+    render(DsTextField, { props: { label: 'Email' } })
+    expect(screen.getByRole('textbox', { name: 'Email' })).not.toBeRequired()
+  })
+
+  it('marks a required field visibly and natively, without polluting its name', () => {
+    render(DsTextField, { props: { label: 'Email', required: true } })
+    const input = screen.getByRole('textbox', { name: 'Email' })
+
+    expect(input).toBeRequired()
+    expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('keeps name and description when a required field has an error', () => {
+    render(DsTextField, {
+      props: { label: 'Email', required: true, error: 'Enter a valid email' },
+    })
+    const input = screen.getByRole('textbox', { name: 'Email' })
+
+    expect(input).toBeRequired()
+    expect(input).toBeInvalid()
+    expect(input).toHaveAccessibleDescription('Enter a valid email')
+  })
+
+  it('reaches a required field with Tab and validates it as the user types', async () => {
+    const user = userEvent.setup()
+    render(DsTextField, { props: { label: 'Email', required: true } })
+    const input = screen.getByRole('textbox', { name: 'Email' })
+
+    await user.tab()
+    expect(input).toHaveFocus()
+    expect(input).toBeInvalid()
+
+    await user.keyboard('a')
+    expect(input).toBeValid()
+  })
+
   it.each([
     ['default', {}],
+    ['required', { required: true }],
+    ['required with error', { required: true, error: 'Enter a valid email' }],
     ['with hint', { hint: 'We never share it' }],
     ['with error', { error: 'Enter a valid email' }],
   ])('has no axe violations (%s)', async (_name, extra) => {

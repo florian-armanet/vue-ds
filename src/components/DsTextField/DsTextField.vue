@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 
-// Native attributes (name, autocomplete, required, placeholder...) go to the <input>, not the wrapper.
+// Native attributes (name, autocomplete, placeholder...) go to the <input>, not the wrapper.
 defineOptions({ inheritAttrs: false })
 
 const {
   label,
   hint,
   error,
+  required = false,
   type = 'text',
 } = defineProps<{
   label: string
   hint?: string
   error?: string
+  required?: boolean
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
 }>()
 
@@ -33,13 +35,18 @@ const inputState = computed(() => (error ? 'border-danger' : 'border-field-borde
 
 <template>
   <div class="flex flex-col gap-1">
-    <label :for="id" class="font-medium">{{ label }}</label>
+    <label :for="id" class="font-medium">
+      {{ label }}
+      <!-- Visual cue only: the native `required` attribute exposes the state to assistive tech. -->
+      <span v-if="required" aria-hidden="true" class="text-danger">*</span>
+    </label>
     <p v-if="hint" :id="hintId" class="text-sm text-muted">{{ hint }}</p>
     <input
       v-bind="$attrs"
       :id="id"
       v-model="model"
       :type="type"
+      :required="required"
       :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="describedBy"
       :class="[inputBase, inputState]"
