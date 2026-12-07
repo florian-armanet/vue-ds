@@ -10,6 +10,7 @@
  *   danger on surface        6.47:1
  *   focus on surface         5.70:1   (non-text)
  *   field-border on surface  4.83:1   (non-text)
+ *   brand on surface         6.70:1   (non-text, e.g. checked checkbox fill)
  */
 @theme {
   --color-ink: #111827;
